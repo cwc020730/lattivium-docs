@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Lattivium
   text: 从空背包到第一座石台
-  tagline: Minecraft 1.21.11 · Fabric 服务端 · 1.1.0-alpha.2
+  tagline: Minecraft 1.21.11 · Fabric 服务端 · 1.1.0-alpha.3
   actions:
     - theme: brand
       text: 下载模组，试建九格石台

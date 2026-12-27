@@ -1,6 +1,6 @@
 # Configuration
 
-Edit `config/auto-build-bot.json` while the server is stopped, then restart. Startup loads configuration and writes new defaults. Invalid configuration may fall back to defaults; inspect startup logs.
+Edit `config/lattivium.json` while the server is stopped, then restart. Startup loads configuration and writes new defaults. Invalid configuration may fall back to defaults; inspect startup logs.
 
 | Field | Default | Meaning |
 | --- | --- | --- |

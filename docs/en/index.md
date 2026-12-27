@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Lattivium
   text: Build from a chest
-  tagline: Minecraft 1.21.11 · Fabric server · Alpha 1.1.0-alpha.2
+  tagline: Minecraft 1.21.11 · Fabric server · Alpha 1.1.0-alpha.3
   actions:
     - theme: brand
       text: Install and build a stone pad

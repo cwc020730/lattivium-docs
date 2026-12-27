@@ -6,10 +6,12 @@
 
 | 下载 | 放进服务端 `mods/` 的文件 |
 | --- | --- |
-| [Lattivium 1.1.0-alpha.2](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.2) | `lattivium-1.1.0-alpha.2.jar` |
+| [Lattivium 1.1.0-alpha.3](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.3) | `lattivium-1.1.0-alpha.3.jar` |
 | [Atlas 0.1.23](https://github.com/cwc020730/LattiviumAtlas/releases/tag/v0.1.23) | `lattivium-atlas-0.1.23.jar` |
 
 需要两个仓库的读取权限。请下载 Releases 的 JAR，移走旧版本；不要把源码包或带 `-sources` 的文件放进游戏。
+
+**从 alpha.2 或更早版本升级？** 先停服，移走旧的主模组 JAR，保留 Atlas 0.1.23。新版 Fabric ID 为 `lattivium`。如需沿用旧设置，请在首次启动前将主模组的旧配置文件改名为 `config/lattivium.json`；否则会按默认值创建新文件。
 
 - 服务端：Minecraft 1.21.11、Java 21+、Fabric Loader 0.19.3 或更高版本。
 - 同时安装匹配的 Fabric API 和 Carpet 1.4.194 或更高版本。测试组合为 Fabric API 0.141.4+1.21.11、Carpet 1.4.194、Servux 0.9.9。带朝向的精准放置需要 Servux。
@@ -55,6 +57,6 @@
 
 `Accepted` 表示收到任务。施工期间可重复查询状态，看到 `phase=SUPPLY` 时 Bot 正在取料。完成后应看到 `last=BuildSchematicFlow:SUCCEEDED`，空背包开局时箱内石头从 32 减到 23，地面多出 9 块石头。
 
-**旧存档还在要求几千枚烟花？** 停服后检查 `config/auto-build-bot.json`。新安装默认 `"fireworkSupplyMode": "AUTO"`，旧配置中的 `FIXED` 会保留。近距离试用建议切换为 `AUTO`。
+**旧存档还在要求几千枚烟花？** 停服后检查 `config/lattivium.json`。新安装默认 `"fireworkSupplyMode": "AUTO"`，手动改名沿用的配置里可能仍是 `FIXED`。近距离试用建议切换为 `AUTO`。
 
 下一步：[简单削坡与换仓建造](../construction/schematic) · [任务控制](../reference/task-control) · [排错](./recovery)
