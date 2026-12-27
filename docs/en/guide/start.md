@@ -6,7 +6,7 @@ Use a safe test world in Peaceful difficulty. The Bot will walk to a chest, take
 
 | Download | File in the server’s `mods/` folder |
 | --- | --- |
-| [Lattivium 1.1.0-alpha.2](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.2) | `auto-build-bot-1.1.0-alpha.2.jar` |
+| [Lattivium 1.1.0-alpha.2](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.2) | `lattivium-1.1.0-alpha.2.jar` |
 | [Atlas 0.1.23](https://github.com/cwc020730/LattiviumAtlas/releases/tag/v0.1.23) | `lattivium-atlas-0.1.23.jar` |
 
 Both repositories require read access. Remove older copies. Use the runtime JARs, not source archives.

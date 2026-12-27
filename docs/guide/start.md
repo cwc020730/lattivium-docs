@@ -6,7 +6,7 @@
 
 | 下载 | 放进服务端 `mods/` 的文件 |
 | --- | --- |
-| [Lattivium 1.1.0-alpha.2](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.2) | `auto-build-bot-1.1.0-alpha.2.jar` |
+| [Lattivium 1.1.0-alpha.2](https://github.com/cwc020730/Lattivium/releases/tag/v1.1.0-alpha.2) | `lattivium-1.1.0-alpha.2.jar` |
 | [Atlas 0.1.23](https://github.com/cwc020730/LattiviumAtlas/releases/tag/v0.1.23) | `lattivium-atlas-0.1.23.jar` |
 
 需要两个仓库的读取权限。请下载 Releases 的 JAR，移走旧版本；不要把源码包或带 `-sources` 的文件放进游戏。
