@@ -1,18 +1,24 @@
-# Lattivium 使用手册
-
-Lattivium 通过服务端 Bot 收集材料、执行合成、跨维度旅行，以及清理和建造指定区域。Lattivium Atlas 提供世界、库存和传送门知识。
-
-## 开始使用
-
-- [安装与第一个任务](./guide/start)
-- [材料收集](./guide/supply)
-- [寻路与旅行](./guide/navigation)
-- [建造](./guide/construction)：布局、井道、连接道路、工作站与清场
-
-## 命令与接口
-
-- [任务提交、队列与中断](./reference/task-control)
-- [执行入口](./reference/executables)：按 Task、Flow、Action 分类
-- [诊断命令](./reference/commands)
-- [配置选项](./reference/config)与[输入文件](./reference/files)
-- [架构与术语](./developer/architecture)、[Java API](./developer/api)
+---
+layout: home
+hero:
+  name: Lattivium
+  text: 从空背包到第一座石台
+  tagline: Minecraft 1.21.11 · Fabric 服务端 · 1.1.0-alpha.2
+  actions:
+    - theme: brand
+      text: 下载模组，试建九格石台
+      link: /guide/start
+    - theme: alt
+      text: 查阅指令
+      link: /reference/executables
+features:
+  - title: 先清场再建造
+    details: 复用示例蓝图，清掉两格泥土再铺石头，核对施工范围和外围方块。
+    link: /construction/schematic
+  - title: 控制 Bot
+    details: 查看 Bot 正在取料还是施工，暂停、继续或取消队列里的任务。
+    link: /reference/task-control
+  - title: 排查失败
+    details: 从返回的错误信息入手，检查库存、游戏模式和 Atlas 扫描状态。
+    link: /guide/recovery
+---
