@@ -65,7 +65,7 @@
 
 **输出：**`SupplyRequest`；启用生产时还提供生产计划和共享来源查询器。
 
-运输准备可能获取空盒等物资，因此加载流程包含实际执行阶段。纯预览使用 `AtlasProductionPreviewTask`，命令见 [Task 参考](../reference/tasks#atlasproductionpreviewtask)。
+运输准备可能获取空盒等物资，因此加载流程包含实际执行阶段。纯预览使用 `AtlasProductionPreviewTask`，命令见 [Flow 参考](../reference/flows#atlasproductionpreviewtask)。
 
 ## AcquireMaterialsFlow
 

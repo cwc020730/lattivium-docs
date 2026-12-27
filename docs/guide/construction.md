@@ -1,5 +1,7 @@
 # 建造
 
+初次试用从[九格石台](./start)或[清除两格泥土再建造](../construction/schematic)开始。两个示例都不需要井道或工作站。
+
 建造由场地布局、基础设施、清场和原理图施工组成。工作站负责物资存放，井道负责垂直通行，连接道路让 Bot 在两者之间移动。
 
 ![工地剖面：井道、永久连接道路、工作站和预定清场范围](/construction/site-section-zh.svg)
@@ -42,6 +44,6 @@
 
 ## 执行层次
 
-Task 管理业务进度、恢复与结果；Flow 编排一个可复用的操作过程；Action 执行具体动作。内部施工组件由上层任务传入已确定的布局及运行时依赖。
+用 `/ltv schema` 查看已注册的入口。名称可能以 Task、Flow 或 Action 结尾，统一用 `enqueue` 提交。内部施工组件由上层任务传入已确定的布局及运行时依赖。
 
 当前施工链使用的组件包括 `PrepareScaffoldAccessFlow`、`PreparePlatformFlow`、`PrepareWorkstationFlow` 和 `BuildBlockFlow`。各阶段页面说明它们的职责。可独立执行的类型与参数统一列在[执行入口](../reference/executables)。

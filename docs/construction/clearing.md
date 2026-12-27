@@ -7,7 +7,7 @@
 `ExcavateAreaFlow` 接受当前维度中包含端点的区域，每轴最多 64 格，总体积最多 32768 格。准备工具、有限空潜影盒、填料及区外仓储位置。
 
 ```text
-/ltv Worker exec ExcavateAreaFlow 100 64 100 104 66 104 98 64 100
+/ltv Worker enqueue ExcavateAreaFlow 100 64 100 104 66 104 98 64 100
 ```
 
 流程从上往下挖掘，核对拾取，容量不足时入库。机器、容器和传送门等保护冲突会报告具体位置。完整参数见[Flow 参考](../reference/flows#excavateareaflow)。
@@ -25,7 +25,7 @@
 双格植物可能跨越两层。清理上半格时，联动消失的下半格只要仍在父流程授权的完整挖掘范围内，就允许处理；直接挖掘目标仍须位于当前层，植物下方的支撑方块不会因此获准清除。单独执行单层清场时，未声明完整范围的区外植物部分仍会被拒绝。
 
 ```text
-/ltv Worker exec ExcavateLayeredAreaFlow {"min":{"x":100,"y":47,"z":100},"max":{"x":115,"y":62,"z":115},"egress":{"x":100,"y":47,"z":107},"depots":[{"x":94,"y":64,"z":107}]}
+/ltv Worker enqueue ExcavateLayeredAreaFlow {"min":{"x":100,"y":47,"z":100},"max":{"x":115,"y":62,"z":115},"egress":{"x":100,"y":47,"z":107},"depots":[{"x":94,"y":64,"z":107}]}
 ```
 
 执行结果包含已完成层数、挖除格数、液体准备格数、仓储回执及尽力回收模式下放弃的普通掉落物。外围挡水、脚手架井、道路和工作站由[场地规划](./planning)准备。完整参数见[Flow 参考](../reference/flows#excavatelayeredareaflow)。
@@ -169,7 +169,7 @@ Y-1     已授权的水，或已有实体地面
 `PrepareAndExcavatePerimeterFlow` 在同一次执行中建设四边沙墙、脚手架井、连接道路和工作站，随后逐层处理内部液体、挖除方块，最后返回工作站。每层成为干燥空气后才继续下一层；完成时检查设施、整个清场区域和 Bot 的返回位置。
 
 ```text
-/ltv Worker exec PrepareAndExcavatePerimeterFlow {"innerMin":{"x":100,"y":62,"z":100},"size":16,"bottomY":47,"topY":62,"sealBottom":true,"autonomousSupplies":true}
+/ltv Worker enqueue PrepareAndExcavatePerimeterFlow {"innerMin":{"x":100,"y":62,"z":100},"size":16,"bottomY":47,"topY":62,"sealBottom":true,"autonomousSupplies":true}
 ```
 
 `innerMin` 指向内部方形的西北上角；示例清理 `x=100..115`、`z=100..115`、`y=47..62`，并授权 `y=46` 的封底平面。`outputBoxes` 默认 2，`headroom` 默认 3。
@@ -200,7 +200,7 @@ Y-1     已授权的水，或已有实体地面
 
 
 ```text
-/ltv Worker exec ResumeExcavation {"taskId":"00000000-0000-0000-0000-000000000001"}
+/ltv Worker enqueue ResumeExcavation {"taskId":"00000000-0000-0000-0000-000000000001"}
 ```
 
 `ResumeExcavation` 恢复 `ExcavateAreaFlow` 的区域挖掘检查点，以清场业务 `taskId` 查找世界目录中的 `lattivium/excavations/`。检查点记录库存、原生掉落物身份及尚未完成的回收义务；恢复时核对这些收据与实物。

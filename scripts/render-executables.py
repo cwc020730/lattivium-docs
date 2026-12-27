@@ -23,7 +23,7 @@ def rows(schema, en, entry, prefix=''):
             if entry in ('AtlasSupplyTask', 'AtlasProductionPreviewTask'): formats += ', .materials.json'
             if entry == 'AtlasSupplyTask': formats += ', .segment.json'
             detail.append(('Accepted: ' if en else '支持：') + formats)
-            detail.append(('Path under the server world’s ' if en else '服务端世界目录下的 ') + '`lattivium-atlas/schematics/`')
+            detail.append(('Path under the server world’s ' if en else '服务端世界目录下的 ') + '`schematics/`')
             if entry in ('AtlasSupplyTask', 'AtlasProductionPreviewTask'):
                 detail.append('Direct child filename' if en else '填写直属文件名')
         if path == 'target' and entry == 'PortalJourneyFlow':
@@ -48,19 +48,21 @@ def rows(schema, en, entry, prefix=''):
 for en in [False, True]:
     directory = root/'docs'/('en' if en else '')/'reference'
     intro = '# Execution entries' if en else '# 执行入口'
-    intro += '\n\n' + ('Submit JSON parameters through `exec`, `enqueue` or `interrupt`. Each accepted submission returns a task ID. Bot and world dependencies are supplied by the server. Fields and entry names are case-sensitive; coordinates are absolute. See [execution control](./task-control) and [diagnostic commands](./commands).' if en else '通过 `exec`、`enqueue` 或 `interrupt` 提交 JSON 参数。每次受理都会返回任务 ID。服务端注入 Bot 和世界依赖。字段名及入口名区分大小写，坐标使用绝对值。参见[执行控制](./task-control)和[诊断命令](./commands)。')
-    intro += '\n\n```text\n/lattivium Worker exec DelayTask {"ticks":20}\n/ltv schema\n/ltv schema DelayTask\n```\n\n'
+    intro += '\n\n' + ('Submit JSON parameters through `enqueue` or `interrupt`. Acceptance confirms submission, not completion. Bot and world dependencies are supplied by the server. Fields and entry names are case-sensitive; coordinates are absolute. See [execution control](./task-control) and [diagnostic commands](./commands).' if en else '通过 `enqueue` 或 `interrupt` 提交 JSON 参数。受理仅表示已提交。服务端注入 Bot 和世界依赖。字段名及入口名区分大小写，坐标使用绝对值。参见[执行控制](./task-control)和[诊断命令](./commands)。')
+    intro += '\n\n```text\n/lattivium Worker enqueue DelayTask {"ticks":20}\n/ltv schema\n/ltv schema DelayTask\n```\n\n'
     intro += ('An **executable** is an operation with a lifecycle: Task, Flow or Action. Entries declared for independent execution have commands. JSON is the common parameter format; entries with positional syntax list it alongside their parameters.\n\n' if en else '**执行单元（Executable）**统称具有执行生命周期的 Task、Flow 和 Action。声明为可独立执行的入口具有对应命令。JSON 是通用参数格式，支持位置参数的入口另列对应写法。\n\n')
     for kind in ['Task','Flow','Action']:
         slug=kind.lower()+'s'
         entries={name:e for name,e in catalog.items() if e['kind']==kind}
+        if not entries:
+            continue
         intro += f'## [{kind}](./{slug})\n\n' + '\n'.join(f'- [{name}](./{slug}#{name.lower()}): '+(e['description'] if en else translations[name]) for name,e in entries.items())+'\n\n'
         page=f'---\npageClass: execution-reference\noutline: 2\n---\n\n# {kind}\n\n'+ ('Each entry accepts the JSON object shown below. Defaults and constraints come from the runtime contract.' if en else '各入口接受下列 JSON 参数。默认值与约束由运行时契约生成。')+'\n\n'
         for name,e in entries.items():
             page+=f'## {name}\n\n'+(e['description'] if en else translations[name])+'\n\n'
             example=json.dumps(e['example'],ensure_ascii=False,separators=(',',':'))
             page+=('### Command\n\n' if en else '### 指令\n\n')
-            page+=f'```text\n/lattivium Worker exec {name} {example}\n```\n\n'
+            page+=f'```text\n/lattivium Worker enqueue {name} {example}\n```\n\n'
             fields=list(rows(e['parameters'],en,name))
             if fields: page+=('### Parameters\n\n' if en else '### 参数\n\n')
             if fields: page+= ('| Field | Type | Default | Constraints |' if en else '| 字段 | 类型 | 默认值 | 约束 |')+'\n| --- | --- | --- | --- |\n'+'\n'.join(fields)+'\n\n'

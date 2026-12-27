@@ -5,10 +5,16 @@
 | 字段 | 默认值 | 作用 |
 | --- | --- | --- |
 | `commandPermissionLevel` | `2` | 命令权限等级，0–4。 |
-| `terminalTaskHistory` | `64` | 保留的终态任务数，0–1024。 |
+| `terminalTaskHistory` | `64` | 兼容旧配置。当前 status 仅展示最近一次顶层结果。 |
 | `defaultTaskTimeoutTicks` | `600` | 默认任务超时，至少 20 tick；具体操作可自定预算。 |
 | `navigationAllowUnderwater` | `true` | 允许通用寻路生成水下边，供当前水下作业使用。设为 `false` 时不生成；当前不根据呼吸药水或剩余时间自动启用。原生碰撞与执行时生命检查保留。 |
-| `fireworkSupplyMode` | `FIXED` | 烟花水位模式：FIXED 或 AUTO。 |
+| `inventoryReservedSlots` | 0–11 | 工具、烟花、食物和工作槽，按用途分配。 |
+| `inventoryDirectSlots` | 12–19 | 直接携带物品的槽位。 |
+| `inventoryBoxSlots` | 20–35 | 周转潜影盒的槽位。 |
+| `directFireworkMinimum` | 64 | 随身烟花补给下限。 |
+| `directFireworkTarget` | 192 | 随身烟花补给目标。 |
+| `maximumFlightLegBlocks` | 4096 | 单段飞行距离上限（格）。 |
+| `fireworkSupplyMode` | `AUTO` | 烟花水位模式：FIXED 或 AUTO。 |
 | `fireworkSupplyThreshold` | `1728` | FIXED 下限，1–10000。 |
 | `fireworkSupplyTarget` | `3456` | FIXED 补足目标，下限–20000。 |
 | `fireworkPredictionMultiplier` | `1.5` | AUTO 预测安全系数，1–10。 |
@@ -20,12 +26,9 @@
 | `shulkerPortalClearanceBlocks` | `8` | 临时潜影盒工作点距离门的最小间隔，0–16 格。 |
 | `containerOpenHoldTicks` | `10` | 可见开箱保持时间，1–40 tick。 |
 | `debugLogging` | `false` | 启用调试日志。 |
-| `debugUiEnabled` | `false` | 启用仅监听本机的调试面板。 |
-| `debugUiPort` | `8787` | 面板端口，1024–65535。 |
-| `traceMode` | `off` | 记录详度：off、summary 或 full；无效值回退 off。 |
-| `traceRetentionRuns` | `5` | 每个 Bot 保留的已完成 trace 数，1–20。 |
+| `debugUiEnabled` | `false` | 启用仅监听本机的调试接口。 |
+| `debugUiPort` | `8787` | 本机接口端口，1024–65535。 |
 | `defaultActorGameMode` | `survival` | 内部生成上下文的默认游戏模式。 |
-| `notifyTaskTerminal` | `true` | 通知任务终态。 |
 | `automaticFood` | `true` | 在安全操作边界维护食物。 |
 | `foodWhitelist` | `见下表` | 最多 128 个食物 ID；物品还需普通可食用组件和正营养值。 |
 | `requireToolForDrops` | `true` | 要求工具能够产生预期挖掘掉落。 |

@@ -124,7 +124,7 @@ new EnsureInventoryReadyFlow(bot, 2, parentId)
 装箱选择同时保留物品资格谓词和精确组件，逐个尝试每只自有运输盒可容纳的候选。首项放不下时继续检查后项，失败的部分并堆模拟不会写回。选择比较实际转移会释放的来源槽；盒子 27 格都占用时，相同组件的未满堆叠仍可能提供容量。
 
 ```text
-/ltv Worker exec EnsureInventoryReadyFlow {"demand":[{"item":"minecraft:sand","count":64}],"emptySlots":2,"taskSlots":true}
+/ltv Worker enqueue EnsureInventoryReadyFlow {"demand":[{"item":"minecraft:sand","count":64}],"emptySlots":2,"taskSlots":true}
 /ltv Worker inventory
 /ltv schema EnsureInventoryReadyFlow
 ```

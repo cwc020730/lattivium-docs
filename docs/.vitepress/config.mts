@@ -65,9 +65,7 @@ function theme(en: boolean) {
       items: group[2].map(page => ({
         text: page[en ? 1 : 0], link: prefix + page[2],
         ...(page[2] === 'reference/executables' ? { collapsed: false, items: [
-          { text: en ? 'Task' : 'Task · 业务任务', link: prefix + 'reference/tasks' },
           { text: en ? 'Flow' : 'Flow · 操作编排', link: prefix + 'reference/flows' },
-          { text: en ? 'Action' : 'Action · 底层动作', link: prefix + 'reference/actions' }
         ] } : {})
       }))
     })),
@@ -84,6 +82,7 @@ function theme(en: boolean) {
 }
 export default defineConfig({
   title: 'Lattivium', base: '/lattivium-docs/', lastUpdated: true,
+  head: [['link', { rel: 'icon', href: '/lattivium-docs/mark.svg' }]],
   locales: {
     root: { label: '简体中文', lang: 'zh-CN', description: 'Lattivium 使用手册与接口参考', themeConfig: theme(false) },
     en: { label: 'English', lang: 'en', description: 'Lattivium user manual and API reference', themeConfig: theme(true) }

@@ -165,7 +165,7 @@ A task declares borrowed turnover sources through `InventorySupplyAccess(mode, s
 Packing selection retains the eligibility predicate and exact components while trying candidates against each owned transport box. An item that cannot fit does not hide later candidates, and a failed partial merge simulation is discarded. Plans compare the actual source slots they would release. A box with all 27 slots occupied may still have matching component merge capacity.
 
 ```text
-/ltv Worker exec EnsureInventoryReadyFlow {"demand":[{"item":"minecraft:sand","count":64}],"emptySlots":2,"taskSlots":true}
+/ltv Worker enqueue EnsureInventoryReadyFlow {"demand":[{"item":"minecraft:sand","count":64}],"emptySlots":2,"taskSlots":true}
 /ltv Worker inventory
 /ltv schema EnsureInventoryReadyFlow
 ```

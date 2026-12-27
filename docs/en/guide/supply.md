@@ -4,21 +4,21 @@ Material collection turns item demand into physically acquired supplies. It owns
 
 ## Start collecting
 
-Place `.litematic` or `.materials.json` files in the server world's `lattivium-atlas/schematics/` directory. These commands preview production and execute material delivery. The final coordinates identify the delivery container.
+Place `.litematic` or `.materials.json` files in the server world's `schematics/` directory. These commands preview production and execute material delivery. The final coordinates identify the delivery container.
 
 ```text
-/ltv Worker exec AtlasProductionPreviewTask machine.litematic minecraft:overworld 100 64 100
-/ltv Worker exec AtlasSupplyTask machine.litematic minecraft:overworld 100 64 100
+/ltv Worker enqueue AtlasProductionPreviewTask machine.litematic minecraft:overworld 100 64 100
+/ltv Worker enqueue AtlasSupplyTask machine.litematic minecraft:overworld 100 64 100
 ```
 
-See the [Task reference](../reference/tasks) for complete parameters. Atlas supplies stock observations; the Bot checks physical inventory and access at each source.
+See the [Flow reference](../reference/flows) for complete parameters. Atlas supplies stock observations; the Bot checks physical inventory and access at each source.
 
 ### Acquire into carried inventory
 
 Submit a demand map when materials should stay with the Bot:
 
 ```text
-/ltv Worker exec AcquireMaterialsFlow {"demand":[{"item":"minecraft:sand","count":64}]}
+/ltv Worker enqueue AcquireMaterialsFlow {"demand":[{"item":"minecraft:sand","count":64}]}
 ```
 
 This entry reuses the Atlas planning, production, container acquisition and inventory turnover used before construction. The caller owns subsequent use of the acquired materials. The entry performs no delivery or construction. Demands require native default item components; filled transport boxes cannot satisfy a demand for empty shulker boxes.
