@@ -7,13 +7,13 @@
 `TravelToFlow` 接受目标维度与 Bot 脚位坐标，从 Atlas 读取传送门记录，选择路线并完成最终接近。
 
 ```text
-/ltv Worker exec TravelToFlow minecraft:overworld 100 65 100
+/ltv Worker enqueue TravelToFlow minecraft:overworld 100 65 100
 ```
 
 对应 JSON 写法：
 
 ```text
-/ltv Worker exec TravelToFlow {"dimension":"minecraft:overworld","target":{"x":100,"y":65,"z":100}}
+/ltv Worker enqueue TravelToFlow {"dimension":"minecraft:overworld","target":{"x":100,"y":65,"z":100}}
 ```
 
 成功要求位于目标维度，实际脚位距指定方块底面中心不超过 0.75 格。使用返回的执行 ID 查询状态、取消或跟踪执行。完整参数见 [Flow 参考](../reference/flows#traveltoflow)。
@@ -52,7 +52,7 @@
 `LocalNavigationFlow` 可独立执行当前维度内的局部目标，用于精确接近和短路径验证。
 
 ```text
-/ltv Worker exec LocalNavigationFlow 100 65 100
+/ltv Worker enqueue LocalNavigationFlow 100 65 100
 ```
 
 它的输入策略和移动组件见[局部寻路与移动](../navigation/local)。

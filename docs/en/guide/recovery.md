@@ -1,26 +1,16 @@
 # Recovery and troubleshooting
 
-## Execution status
+Run `/ltv Worker status`, then check `/ltv Worker inventory`, actual chests and server logs. Avoid resubmitting the same job.
 
-Use `/ltv Worker tasks`, then `/ltv Worker status <taskId>` for a specific result. In the debug panel, `position` is the Bot's live feet position; `savedTasks[].position` is the position at checkpoint time.
-
-Submission, acquisition and delivery are recorded separately. Assess supply outcomes using delivered quantities, shortages and outstanding obligations.
-
-## Checkpoints
-
-Supply checkpoints live in the world's `lattivium/tasks/` directory. After a normal shutdown, the recovery registry attempts eligible tasks when a Bot with the same UUID rejoins and is idle. Inventory differences, conflicting unfinished tasks or unsettled obligations block recovery. Records left running by an abnormal exit become `BLOCKED` for inspection.
-
-Excavation checkpoints live in `lattivium/excavations/`. Use `ResumeExcavation` with the business task ID from the excavation trace. Recovery validates the Bot, dimension, inventory, receipts and remaining budgets.
-
-## Troubleshooting
-
-| Symptom | Inspect |
+| Symptom | Next step |
 | --- | --- |
-| Busy Bot | Active task and queue; choose enqueue or interrupt |
-| Cleanup blocked | `cleanupBlockedBy`, logs and remaining world facilities |
-| Stock missing | Atlas index readiness, protection and structure exclusions |
-| Quantity mismatch | Actual container contents and observation time |
-| Navigation failure | Dimension, Bot feet position, target and search budget |
-| Recovery rejected | Checkpoint reason, actual inventory and obligations |
+| `Unknown Bot` | Check the name, login and whether the Bot died. |
+| `Construction requires survival mode` | Run `/gamemode survival Worker` and check status before submitting. |
+| `Atlas database not ready` | Wait for startup and retry `/lattiviumatlas status`. |
+| Missing supplies | Keep the warehouse loaded. Check access, actual contents, source protection and the route. |
+| Missing schematic | Check the world’s `schematics/` directory. Use JSON for names with spaces. |
+| `FAILED` | Read `reason` and server logs. Inspect installed blocks, borrowed materials and temporary supports before recovering. |
 
-Cross-check traces with entities, containers and block states. When a source is unreachable within budget, supply execution seeks alternatives or reports the shortage while completing remaining obligations.
+## Before shutdown
+
+`pause` only suspends the running scheduler. Do not count on `BuildSchematicFlow` to survive a restart. For a planned restart, use [BuildSchematicTask](../reference/flows#buildschematictask) from the start. Run `/ltv Worker prepare-building-restart`, then `/ltv Worker building-restart-status`. Wait for `READY` before a normal shutdown. Not every step can be saved.

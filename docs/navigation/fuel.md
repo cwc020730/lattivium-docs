@@ -39,7 +39,7 @@ target = ceil(minimum × fireworkSupplyTargetMultiplier)
 
 | 配置 | 默认值 | 范围 |
 | --- | --- | --- |
-| `fireworkSupplyMode` | `FIXED` | `FIXED`、`AUTO` |
+| `fireworkSupplyMode` | `AUTO` | `FIXED`、`AUTO` |
 | `fireworkSupplyThreshold` | `1728` | 1–10000 |
 | `fireworkSupplyTarget` | `3456` | 下限–20000 |
 | `fireworkPredictionMultiplier` | `1.5` | 1–10 |

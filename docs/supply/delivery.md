@@ -10,7 +10,7 @@
 | 返回位置 | 维度与 Bot 脚位 | Bot 满足目标到达条件 |
 | 施工目标 | 获得的材料随后用于指定场地 | 施工自身的设施和区域核验 |
 
-`AtlasSupplyTask` 拥有交付义务；`AcquireMaterialsFlow` 将材料留给调用者使用，支持最终返回位置。参数入口见 [Task 参考](../reference/tasks#atlassupplytask)。
+`AtlasSupplyTask` 拥有交付义务；`AcquireMaterialsFlow` 将材料留给调用者使用，支持最终返回位置。参数入口见 [Flow 参考](../reference/flows#atlassupplytask)。
 
 ## ProductionSupplyFlow
 

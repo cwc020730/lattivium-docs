@@ -1,5 +1,7 @@
 # Construction
 
+For a first build, start with the [3×3 pad](./start) or [clear two dirt blocks and build](../construction/schematic). Neither example requires a shaft or workstation.
+
 Construction combines site layout, infrastructure, clearing and schematic building. The workstation stores materials, the shaft provides vertical access, and the access road connects them.
 
 ![Site section showing the shaft, permanent access road, workstation and planned clearing volume](/construction/site-section-en.svg)
@@ -42,6 +44,6 @@ Each phase has a concrete completion condition. Infrastructure checks physical b
 
 ## Execution layers
 
-A Task owns business progress, recovery and results. A Flow coordinates a reusable operation. An Action performs a concrete interaction. Higher-level tasks supply internal construction components with the selected layout and runtime dependencies.
+Use `/ltv schema` to find registered entries. Names may end in Task, Flow or Action; submit them with the same `enqueue` command. Higher-level tasks supply internal construction components with the selected layout and runtime dependencies.
 
 Existing components include `PrepareScaffoldAccessFlow`, `PreparePlatformFlow`, `PrepareWorkstationFlow` and `BuildBlockFlow`. The stage pages describe their roles. Independently executable types and parameters are listed under [execution entries](../reference/executables).

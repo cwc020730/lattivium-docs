@@ -1,6 +1,6 @@
 # Input files
 
-Store inputs in the server world’s `lattivium-atlas/schematics/` directory. Supply and preview accept direct child files; construction accepts normalized paths within this directory. Use JSON command parameters for names containing spaces.
+Store inputs in the server world’s `schematics/` directory. Supply and preview accept direct child files; construction accepts normalized paths within this directory. Use JSON command parameters for names containing spaces.
 
 - `.litematic`: schematic demand and construction input.
 - `.materials.json`: material demand for preview and supply.

@@ -5,10 +5,16 @@ Edit `config/auto-build-bot.json` while the server is stopped, then restart. Sta
 | Field | Default | Meaning |
 | --- | --- | --- |
 | `commandPermissionLevel` | `2` | Command permission level, 0–4. |
-| `terminalTaskHistory` | `64` | Retained terminal task records, 0–1024. |
+| `terminalTaskHistory` | `64` | Legacy setting. The status command only shows the last top-level result. |
 | `defaultTaskTimeoutTicks` | `600` | Default task timeout in ticks, minimum 20; operations may define their own budgets. |
 | `navigationAllowUnderwater` | `true` | Enables underwater edges in shared navigation for underwater work. Set to `false` to disable them. Potion eligibility and remaining-duration selection are not automatic; native collision and execution-time survival checks remain. |
-| `fireworkSupplyMode` | `FIXED` | Rocket level mode: FIXED or AUTO. |
+| `inventoryReservedSlots` | 0–11 | Tools, fireworks, food and working slots, grouped by purpose. |
+| `inventoryDirectSlots` | 12–19 | Slots for loose cargo. |
+| `inventoryBoxSlots` | 20–35 | Shulker box slots. |
+| `directFireworkMinimum` | 64 | Minimum loose rockets. |
+| `directFireworkTarget` | 192 | Loose rocket target. |
+| `maximumFlightLegBlocks` | 4096 | Maximum flight leg in blocks. |
+| `fireworkSupplyMode` | `AUTO` | Rocket level mode: FIXED or AUTO. |
 | `fireworkSupplyThreshold` | `1728` | FIXED minimum, 1–10000. |
 | `fireworkSupplyTarget` | `3456` | FIXED target, minimum–20000. |
 | `fireworkPredictionMultiplier` | `1.5` | AUTO prediction safety factor, 1–10. |
@@ -20,12 +26,9 @@ Edit `config/auto-build-bot.json` while the server is stopped, then restart. Sta
 | `shulkerPortalClearanceBlocks` | `8` | Minimum portal clearance for temporary shulker work, 0–16 blocks. |
 | `containerOpenHoldTicks` | `10` | Visible container-open hold, 1–40 ticks. |
 | `debugLogging` | `false` | Enable debug logging. |
-| `debugUiEnabled` | `false` | Enable the loopback HTTP debug panel. |
+| `debugUiEnabled` | `false` | Enable the loopback HTTP debug API. |
 | `debugUiPort` | `8787` | HTTP port, 1024–65535. |
-| `traceMode` | `off` | Trace detail: off, summary or full; invalid values use off. |
-| `traceRetentionRuns` | `5` | Completed traces retained per Bot, 1–20. |
 | `defaultActorGameMode` | `survival` | Default game mode for internal spawn contexts. |
-| `notifyTaskTerminal` | `true` | Notify task terminal outcomes. |
 | `automaticFood` | `true` | Maintain food at safe operation boundaries. |
 | `foodWhitelist` | `See list below` | Allowed food IDs, up to 128; items also require ordinary edible components and positive nutrition. |
 | `requireToolForDrops` | `true` | Require tools that produce the expected mining drops. |

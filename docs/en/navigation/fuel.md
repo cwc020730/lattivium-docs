@@ -39,7 +39,7 @@ The default multipliers are `1.5` and `2.0`. A prediction of 200 rockets produce
 
 | Configuration | Default | Range |
 | --- | --- | --- |
-| `fireworkSupplyMode` | `FIXED` | `FIXED`, `AUTO` |
+| `fireworkSupplyMode` | `AUTO` | `FIXED`, `AUTO` |
 | `fireworkSupplyThreshold` | `1728` | 1–10000 |
 | `fireworkSupplyTarget` | `3456` | Minimum–20000 |
 | `fireworkPredictionMultiplier` | `1.5` | 1–10 |

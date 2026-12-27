@@ -7,13 +7,13 @@ Travel moves the Bot to a destination dimension and satisfies the caller's arriv
 `TravelToFlow` accepts a destination dimension and Bot feet coordinates. It reads portal records from Atlas, selects a route and completes the final approach.
 
 ```text
-/ltv Worker exec TravelToFlow minecraft:overworld 100 65 100
+/ltv Worker enqueue TravelToFlow minecraft:overworld 100 65 100
 ```
 
 Equivalent JSON syntax:
 
 ```text
-/ltv Worker exec TravelToFlow {"dimension":"minecraft:overworld","target":{"x":100,"y":65,"z":100}}
+/ltv Worker enqueue TravelToFlow {"dimension":"minecraft:overworld","target":{"x":100,"y":65,"z":100}}
 ```
 
 Success requires the destination dimension and actual feet within 0.75 blocks of the target block's bottom center. Use the returned execution ID to inspect, cancel or track execution. Complete parameters are in the [Flow reference](../reference/flows#traveltoflow).
@@ -52,7 +52,7 @@ Container operations own interaction poses, reach and menus. Construction owns a
 `LocalNavigationFlow` can independently execute local goals for precise approach and short path validation.
 
 ```text
-/ltv Worker exec LocalNavigationFlow 100 65 100
+/ltv Worker enqueue LocalNavigationFlow 100 65 100
 ```
 
 See [local paths and movement](../navigation/local) for policies and movement components.

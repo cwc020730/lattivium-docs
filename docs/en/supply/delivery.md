@@ -10,7 +10,7 @@ After acquisition, the caller delivers materials to containers or retains them f
 | Return position | Dimension and Bot feet location | Arrival condition satisfied |
 | Construction target | Site where acquired materials will be used | Construction's facility and area checks |
 
-`AtlasSupplyTask` owns delivery obligations. `AcquireMaterialsFlow` retains materials for its caller and supports a final return position. See the [Task reference](../reference/tasks#atlassupplytask).
+`AtlasSupplyTask` owns delivery obligations. `AcquireMaterialsFlow` retains materials for its caller and supports a final return position. See the [Flow reference](../reference/flows#atlassupplytask).
 
 ## ProductionSupplyFlow
 

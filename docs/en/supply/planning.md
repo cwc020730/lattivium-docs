@@ -65,7 +65,7 @@ After allocation, that source becomes the next departure point. Clustering organ
 
 **Output:** a `SupplyRequest`, plus a production plan and shared source locator when production is enabled.
 
-Transport preparation may acquire empty boxes or other supplies, so loading includes physical execution. Use `AtlasProductionPreviewTask` for a planning preview; see the [Task reference](../reference/tasks#atlasproductionpreviewtask).
+Transport preparation may acquire empty boxes or other supplies, so loading includes physical execution. Use `AtlasProductionPreviewTask` for a planning preview; see the [Flow reference](../reference/flows#atlasproductionpreviewtask).
 
 ## AcquireMaterialsFlow
 

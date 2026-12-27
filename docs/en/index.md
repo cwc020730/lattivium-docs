@@ -1,18 +1,24 @@
-# Lattivium manual
-
-Lattivium uses server-side Bots to collect materials, craft items, travel across dimensions, and excavate or build in specified areas. Lattivium Atlas supplies world, inventory and portal knowledge.
-
-## Get started
-
-- [Installation and your first task](./guide/start)
-- [Material collection](./guide/supply)
-- [Navigation and travel](./guide/navigation)
-- [Construction](./guide/construction): layout, shaft, access road, workstation and clearing
-
-## Commands and interfaces
-
-- [Task submission, queues and interruption](./reference/task-control)
-- [Execution entries](./reference/executables), grouped by Task, Flow and Action
-- [Diagnostic commands](./reference/commands)
-- [Configuration](./reference/config) and [input files](./reference/files)
-- [Architecture and terminology](./developer/architecture), [Java API](./developer/api)
+---
+layout: home
+hero:
+  name: Lattivium
+  text: Build from a chest
+  tagline: Minecraft 1.21.11 · Fabric server · Alpha 1.1.0-alpha.2
+  actions:
+    - theme: brand
+      text: Install and build a stone pad
+      link: /en/guide/start
+    - theme: alt
+      text: Command reference
+      link: /en/reference/executables
+features:
+  - title: Prepare the site
+    details: Reuse the sample schematic. Clear two dirt blocks and check the surrounding blocks.
+    link: /en/construction/schematic
+  - title: Control a Bot
+    details: Check what the Bot is doing, pause a queue, resume or cancel a job.
+    link: /en/reference/task-control
+  - title: Diagnose a failure
+    details: Check inventory, game mode and Atlas indexing before trying again.
+    link: /en/guide/recovery
+---

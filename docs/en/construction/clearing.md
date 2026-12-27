@@ -7,7 +7,7 @@ Clearing empties a selected volume and accounts for excavation products, fluid o
 `ExcavateAreaFlow` accepts inclusive bounds in the current dimension, with a maximum of 64 blocks per axis and 32,768 blocks in total. Prepare tools, finite empty shulker boxes, fill material and storage positions outside the area.
 
 ```text
-/ltv Worker exec ExcavateAreaFlow 100 64 100 104 66 104 98 64 100
+/ltv Worker enqueue ExcavateAreaFlow 100 64 100 104 66 104 98 64 100
 ```
 
 The flow mines from top to bottom, verifies collection and deposits cargo when capacity is limited. Protection conflicts involving machines, containers or portals report their positions. See the [Flow reference](../reference/flows#excavateareaflow) for parameters.
@@ -25,7 +25,7 @@ Within a layer, the Bot may stand on remaining blocks or enter cleared cells wit
 A double-height plant can span two layers. Mining its upper half may also remove the lower half when both lie within the parent flow's authorized excavation volume. The mining target must still belong to the active layer, and this permission does not authorize removing the plant's support block. A standalone single-layer operation still refuses a plant half outside its declared volume.
 
 ```text
-/ltv Worker exec ExcavateLayeredAreaFlow {"min":{"x":100,"y":47,"z":100},"max":{"x":115,"y":62,"z":115},"egress":{"x":100,"y":47,"z":107},"depots":[{"x":94,"y":64,"z":107}]}
+/ltv Worker enqueue ExcavateLayeredAreaFlow {"min":{"x":100,"y":47,"z":100},"max":{"x":115,"y":62,"z":115},"egress":{"x":100,"y":47,"z":107},"depots":[{"x":94,"y":64,"z":107}]}
 ```
 
 The receipt lists completed layers, mined cells, fluid-preparation cells, depot contents, and any ordinary drops abandoned under best-effort recovery. The perimeter seal, scaffold shaft, road and workstation are prepared through [site planning](./planning). See the [Flow reference](../reference/flows#excavatelayeredareaflow) for all parameters.
@@ -159,7 +159,7 @@ The survey checks every column, its stable foundation, the shaft location, works
 `PrepareAndExcavatePerimeterFlow` builds the four-sided sand perimeter, scaffold shaft, access road and workstation in one execution. It then handles internal fluids and mines the interior layer by layer before returning to the workstation. Each layer must become dry air before the next begins. Completion checks the facilities, the entire cleared volume and the Bot's return position.
 
 ```text
-/ltv Worker exec PrepareAndExcavatePerimeterFlow {"innerMin":{"x":100,"y":62,"z":100},"size":16,"bottomY":47,"topY":62,"sealBottom":true,"autonomousSupplies":true}
+/ltv Worker enqueue PrepareAndExcavatePerimeterFlow {"innerMin":{"x":100,"y":62,"z":100},"size":16,"bottomY":47,"topY":62,"sealBottom":true,"autonomousSupplies":true}
 ```
 
 `innerMin` is the northwest upper corner of the interior square. The example clears `x=100..115`, `z=100..115` and `y=47..62`, and authorizes a bottom sealing plane at `y=46`. `outputBoxes` defaults to 2, and `headroom` defaults to 3.
@@ -187,7 +187,7 @@ Between layers, missing construction materials also use `AcquireMaterialsFlow` f
 ## Excavation task recovery
 
 ```text
-/ltv Worker exec ResumeExcavation {"taskId":"00000000-0000-0000-0000-000000000001"}
+/ltv Worker enqueue ResumeExcavation {"taskId":"00000000-0000-0000-0000-000000000001"}
 ```
 
 `ResumeExcavation` restores an `ExcavateAreaFlow` area checkpoint by its excavation business `taskId` from the world's `lattivium/excavations/` directory. Checkpoints retain inventory, native drop identities and outstanding recovery obligations. Recovery reconciles these receipts with physical state.

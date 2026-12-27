@@ -4,21 +4,21 @@
 
 ## 开始收集
 
-将 `.litematic` 或 `.materials.json` 放入服务端世界的 `lattivium-atlas/schematics/`。以下命令分别预览生产计划和执行材料交付，末尾坐标指向交付容器。
+将 `.litematic` 或 `.materials.json` 放入服务端世界的 `schematics/`。以下命令分别预览生产计划和执行材料交付，末尾坐标指向交付容器。
 
 ```text
-/ltv Worker exec AtlasProductionPreviewTask machine.litematic minecraft:overworld 100 64 100
-/ltv Worker exec AtlasSupplyTask machine.litematic minecraft:overworld 100 64 100
+/ltv Worker enqueue AtlasProductionPreviewTask machine.litematic minecraft:overworld 100 64 100
+/ltv Worker enqueue AtlasSupplyTask machine.litematic minecraft:overworld 100 64 100
 ```
 
-完整参数见 [Task 参考](../reference/tasks)。Atlas 提供库存记录，Bot 在访问来源时核对实物和可交互性。
+完整参数见 [Flow 参考](../reference/flows)。Atlas 提供库存记录，Bot 在访问来源时核对实物和可交互性。
 
 ### 收集并随身携带
 
 只需要取得材料时，可以直接提交需求表：
 
 ```text
-/ltv Worker exec AcquireMaterialsFlow {"demand":[{"item":"minecraft:sand","count":64}]}
+/ltv Worker enqueue AcquireMaterialsFlow {"demand":[{"item":"minecraft:sand","count":64}]}
 ```
 
 这个入口复用施工前取货所用的 Atlas 规划、生产、容器取货和库存周转。取得的材料留在 Bot 身上，之后由调用者使用；本入口不安排交付或施工。需求采用普通物品的默认组件规则，装货运输盒不能充当需求表中的空潜影盒。
